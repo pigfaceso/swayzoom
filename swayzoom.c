@@ -405,6 +405,9 @@ static void ptr_motion(void *data, struct wl_pointer *p, uint32_t time, wl_fixed
 }
 static void ptr_button(void *data, struct wl_pointer *p, uint32_t serial, uint32_t time, uint32_t button, uint32_t state) {
 	(void)data, (void)p, (void)serial;
+	// quit on release, so the window underneath never gets a stray release (e.g. a context menu)
+	if (button == BTN_RIGHT && state == WL_POINTER_BUTTON_STATE_RELEASED)
+		running = 0;
 	if (button != BTN_LEFT)
 		return;
 	dragging = state == WL_POINTER_BUTTON_STATE_PRESSED;

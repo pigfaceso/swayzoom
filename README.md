@@ -17,7 +17,7 @@ Add to `~/.config/sway/config`:
 | `f` | toggle flashlight |
 | Ctrl + wheel, Ctrl + `+` `-` | flashlight radius |
 | `0` | reset |
-| `Esc`, `q` | quit |
+| `Esc`, `q`, right click | quit |
 
 ## Config
 
