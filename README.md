@@ -3,8 +3,18 @@
 A screen zoomer for sway / wlroots on Wayland, written in C.
 It freezes the screen, then lets you zoom with inertia, pan with momentum and use a flashlight.
 
+## Motivation
+
+[tsoding/boomer](https://github.com/tsoding/boomer), the zoomer this project is inspired by, only
+works on X11. swayzoom brings the same idea to Wayland by capturing the output with
+`ext-image-copy-capture-v1`, so zooming, panning and the flashlight work on sway / wlroots.
+
+## Quick Start
+
     make && sudo make install
     # build deps: wayland-client, wayland-egl, egl, glesv2, wayland-protocols >= 1.37, wayland-scanner
+
+## Usage
 
 Add to `~/.config/sway/config`:
 
@@ -19,7 +29,7 @@ Add to `~/.config/sway/config`:
 | `0` | reset |
 | `Esc`, `q`, right click | quit |
 
-## Config
+### Config
 
 `~/.config/swayzoom/config` (or `$XDG_CONFIG_HOME/swayzoom/config`), read once at start. Each line is `name = value`, and `#` starts a comment.
 Missing settings, or no file at all, use the defaults. A bad line prints a warning and is skipped.
@@ -45,6 +55,11 @@ output fullscreen with GLES2 and nearest filtering, so pixels stay sharp.
 The frozen image never contains the mouse cursor. While a screen share is running, sway draws the
 cursor into the frame, so swayzoom briefly runs `swaymsg 'seat * hide_cursor 1'` while it captures,
 then sets it back to 0.
+
+## Contributing
+
+PRs are welcome. Keep the code in plain C matching the existing style, and add a note in the config
+or input table for any new setting or binding. Report issues on the project's issue tracker.
 
 # References
 
